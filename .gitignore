@@ -1,27 +1,31 @@
 
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# ============================================
+# 敏感配置文件 (Sensitive Configuration)
+# ============================================
+.env
+.env.*
+!.env.template
+!env.template
+*.key
+*.pem
+secrets/
+credentials/
+
+# ============================================
+# Node.js / Frontend
+# ============================================
 # dependencies
 /node_modules
 /.pnp
 .pnp.js
+.pnpm-store
 
 # testing
 /coverage
 
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# local env files
-.env*.local
-
+# build
 out/
 build/
 dist/
@@ -31,3 +35,187 @@ dist/
 
 # typescript
 .tsbuildinfo
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ============================================
+# Python / Backend
+# ============================================
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+backend/venv/
+backend/env/
+
+# Python compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribution / packaging
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.manifest
+*.spec
+
+# PyInstaller
+*.manifest
+*.spec
+
+# Unit test / coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pyenv
+.python-version
+
+# pipenv
+Pipfile.lock
+
+# Poetry
+poetry.lock
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# ============================================
+# Playwright
+# ============================================
+# Browser binaries (commented out if you want to commit them)
+# .local-browsers/
+playwright/.cache/
+test-results/
+playwright-report/
+
+# ============================================
+# Redis / Database
+# ============================================
+*.rdb
+dump.rdb
+*.aof
+redis-data/
+
+# ============================================
+# Logs
+# ============================================
+logs/
+*.log
+backend/logs/
+*.log.*
+
+# ============================================
+# IDE / Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# JetBrains
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# VS Code
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+
+# Vim
+*.swp
+*.swo
+*~
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# ============================================
+# OS
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# Project Specific
+# ============================================
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
+
+# User data (highlights, preferences, etc.)
+user_data/
+*.db
+*.sqlite
+*.sqlite3
+
+# Chrome Extension (only keep source, ignore build)
+# build/ already covered above
+
+# Test outputs
+test_output/
+screenshots/
+
+# Documentation build
+docs/_build/
+docs/.build/
+
+# ============================================
+# Misc
+# ============================================
+.cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+cython_debug/
